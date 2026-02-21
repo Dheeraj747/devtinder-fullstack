@@ -16,12 +16,21 @@ const GRADIENTS = [
   styleUrl: './connections.component.css'
 })
 export class ConnectionsComponent implements OnInit {
-  connections: User[] = [];
-  loading = true;
+
+  connections:        User[]      = [];
+  loading             = true;
+  currentUserId       = '';
+  selectedConnection: User | null = null;
+  chatOpen            = false;
 
   constructor(private api: ApiService) {}
 
   ngOnInit(): void {
+    // Get current user id for chat ownership
+    this.api.getProfile().subscribe(profile => {
+      this.currentUserId = profile._id!;
+    });
+
     this.api.getConnections().subscribe({
       next: ({ connections }) => {
         this.connections = connections;
@@ -31,7 +40,22 @@ export class ConnectionsComponent implements OnInit {
     });
   }
 
+  openChat(user: User): void {
+    this.selectedConnection = user;
+    this.chatOpen           = true;
+  }
+
+  closeChat(): void {
+    this.chatOpen           = false;
+    // Small delay so close animation plays before clearing user
+    setTimeout(() => (this.selectedConnection = null), 300);
+  }
+
   getGradient(i: number): string {
     return GRADIENTS[i % GRADIENTS.length];
+  }
+
+  getAvatarBg(user: User, i: number): string {
+    return user.photoUrl ? 'transparent' : this.getGradient(i);
   }
 }

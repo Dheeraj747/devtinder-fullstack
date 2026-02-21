@@ -1,8 +1,8 @@
-const express        = require('express');
-const bcrypt         = require('bcrypt');
-const router         = express.Router();
-const User           = require('../models/user');
-const verifyToken    = require('../middleware/auth');
+const express = require('express');
+const bcrypt  = require('bcrypt');
+const router  = express.Router();
+const User    = require('../models/user');
+const verifyToken = require('../middleware/auth');
 const { validateSignup, validateLogin, validatePassword } = require('../utils/validate');
 
 // ── SIGN UP ───────────────────────────────────────────────────────
@@ -39,7 +39,6 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
-    // FIX: renamed var to avoid shadowing
     const isPasswordValid = await user.verifyPassword(password);
     if (!isPasswordValid) {
       return res.status(401).json({ error: 'Invalid email or password.' });
@@ -47,20 +46,25 @@ router.post('/login', async (req, res) => {
 
     const token = user.getJWT();
 
+    // Set HttpOnly cookie for API requests
     res.cookie('token', token, {
       httpOnly: true,
       sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in ms
+      maxAge:   7 * 24 * 60 * 60 * 1000,
+      // NO secure:true on localhost — only add for production HTTPS
     });
 
+    // ALSO return token in response body so Angular can pass it to Socket.io
+    // Socket.io cannot read HttpOnly cookies from JS — it needs the token directly
     return res.status(200).json({
       message: 'Login successful.',
+      token,                          // ← this is what SocketService.connect() needs
       user: {
-        id: user._id,
+        id:        user._id,
         firstName: user.firstName,
-        lastName: user.lastName,
-        email: user.email,
-        age: user.age,
+        lastName:  user.lastName,
+        email:     user.email,
+        age:       user.age,
       },
     });
   } catch (err) {
@@ -70,10 +74,9 @@ router.post('/login', async (req, res) => {
 
 // ── LOGOUT ────────────────────────────────────────────────────────
 router.post('/logout', (req, res) => {
-  // FIX: use 'expires' (not 'expiresIn') to clear cookie
   res.cookie('token', '', {
     httpOnly: true,
-    expires: new Date(0),
+    expires:  new Date(0),
   });
   return res.status(200).json({ message: 'Logged out successfully.' });
 });
@@ -101,7 +104,6 @@ router.patch('/updatePassword', verifyToken, async (req, res) => {
 
     validatePassword(newPassword);
 
-    // Need full doc to save (req.user has -password projection)
     const fullUser = await User.findById(user._id);
     fullUser.password = await bcrypt.hash(newPassword, 10);
     await fullUser.save();

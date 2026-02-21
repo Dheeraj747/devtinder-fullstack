@@ -5,7 +5,9 @@
 
     <div class="page__header anim-up">
       <h1 class="page__title">My Network</h1>
-      <p class="page__sub text-muted">{{ connections.length }} developer{{ connections.length !== 1 ? 's' : '' }} you're connected with</p>
+      <p class="page__sub text-muted">
+        {{ connections.length }} developer{{ connections.length !== 1 ? 's' : '' }} you're connected with
+      </p>
     </div>
 
     <!-- Loading -->
@@ -15,18 +17,38 @@
 
     <!-- Grid -->
     <div class="conn-grid" *ngIf="!loading && connections.length > 0">
-      <div class="conn-card card anim-up" *ngFor="let u of connections; let i = index" [style.animation-delay]="i * 0.05 + 's'">
-        <div class="conn-avatar" [style.background]="getGradient(i)">
-          {{ u.firstName.charAt(0) }}{{ u.lastName.charAt(0) }}
+      <div
+        class="conn-card card anim-up"
+        *ngFor="let u of connections; let i = index"
+        [style.animation-delay]="i * 0.05 + 's'"
+        [class.conn-card--active]="selectedConnection?._id === u._id"
+      >
+        <!-- Avatar -->
+        <div
+          class="conn-avatar"
+          [style.background]="getAvatarBg(u, i)"
+        >
+          <img *ngIf="u.photoUrl" [src]="u.photoUrl" [alt]="u.firstName" class="conn-avatar__img" />
+          <span *ngIf="!u.photoUrl">{{ u.firstName.charAt(0) }}{{ u.lastName.charAt(0) }}</span>
         </div>
+
+        <!-- Info -->
         <div class="conn-info">
           <p class="conn-name">{{ u.firstName }} {{ u.lastName }}</p>
           <p class="conn-email text-muted text-mono">{{ u.email }}</p>
           <p class="conn-age text-faint text-mono" *ngIf="u.age">Age {{ u.age }}</p>
         </div>
-        <div class="conn-badge text-green">
-          <span>●</span> Connected
+
+        <!-- Bottom row: badge + chat button -->
+        <div class="conn-footer">
+          <div class="conn-badge text-green">
+            <span>●</span> Connected
+          </div>
+          <button class="btn-chat" (click)="openChat(u)">
+            💬 Message
+          </button>
         </div>
+
       </div>
     </div>
 
@@ -39,4 +61,51 @@
     </div>
 
   </div>
+</div>
+
+<!-- ── CHAT DRAWER ─────────────────────────────────────────────── -->
+<!-- Overlay -->
+<div
+  class="chat-overlay"
+  [class.chat-overlay--visible]="chatOpen"
+  (click)="closeChat()"
+></div>
+
+<!-- Drawer panel -->
+<div class="chat-drawer" [class.chat-drawer--open]="chatOpen">
+
+  <!-- Drawer header -->
+  <div class="drawer-header">
+    <div class="drawer-user" *ngIf="selectedConnection">
+      <div
+        class="drawer-avatar"
+        [style.background]="selectedConnection.photoUrl ? 'transparent' : 'linear-gradient(135deg,#e94560,#ff6b35)'"
+      >
+        <img
+          *ngIf="selectedConnection.photoUrl"
+          [src]="selectedConnection.photoUrl"
+          [alt]="selectedConnection.firstName"
+          class="drawer-avatar__img"
+        />
+        <span *ngIf="!selectedConnection.photoUrl">
+          {{ selectedConnection.firstName.charAt(0) }}
+        </span>
+      </div>
+      <div class="drawer-user-info">
+        <span class="drawer-name">{{ selectedConnection.firstName }} {{ selectedConnection.lastName }}</span>
+        <span class="drawer-status text-green">● Connected</span>
+      </div>
+    </div>
+    <button class="drawer-close" (click)="closeChat()">✕</button>
+  </div>
+
+  <!-- Chat component — only rendered when a connection is selected -->
+  <div class="drawer-body">
+    <app-chat
+      *ngIf="selectedConnection && chatOpen"
+      [connection]="selectedConnection"
+      [currentUserId]="currentUserId"
+    ></app-chat>
+  </div>
+
 </div>

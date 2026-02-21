@@ -35,7 +35,7 @@ function validateLogin(body) {
 /**
  * Returns true if all keys in req.body are allowed to be edited.
  */
-const ALLOWED_EDIT_FIELDS = ['firstName', 'lastName', 'age'];
+const ALLOWED_EDIT_FIELDS = ['firstName', 'lastName', 'age', 'photoUrl'];
 
 function validateEditUser(body) {
   return Object.keys(body).every((key) => ALLOWED_EDIT_FIELDS.includes(key));

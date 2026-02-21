@@ -1,0 +1,57 @@
+<div class="chat-wrapper">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="avatar-sm" [style.background]="'linear-gradient(135deg,#e94560,#ff6b35)'">
+      <img *ngIf="connection.photoUrl" [src]="connection.photoUrl" [alt]="connection.firstName" />
+      <span *ngIf="!connection.photoUrl">{{ connection.firstName[0] }}</span>
+    </div>
+    <div class="chat-header-info">
+      <span class="chat-name">{{ connection.firstName }} {{ connection.lastName }}</span>
+      <span class="chat-status">Connected</span>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="message-list" #messageList>
+
+    <div *ngIf="loading" class="loading-msgs">Loading messages...</div>
+
+    <div *ngIf="!loading && messages.length === 0" class="empty-msgs">
+      No messages yet. Say hello! 👋
+    </div>
+
+    <div
+      *ngFor="let msg of messages"
+      class="message-row"
+      [class.mine]="isMine(msg)"
+      [class.theirs]="!isMine(msg)"
+    >
+      <div class="bubble">
+        <span class="bubble-text">{{ msg.text }}</span>
+        <span class="bubble-time">{{ formatTime(msg.createdAt) }}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input-row">
+    <textarea
+      class="chat-input"
+      [(ngModel)]="newMessage"
+      (keydown)="onEnter($event)"
+      placeholder="Type a message... (Enter to send)"
+      rows="1"
+      maxlength="2000"
+    ></textarea>
+    <button
+      class="send-btn"
+      (click)="send()"
+      [disabled]="!newMessage.trim() || sending"
+    >
+      ➤
+    </button>
+  </div>
+
+</div>

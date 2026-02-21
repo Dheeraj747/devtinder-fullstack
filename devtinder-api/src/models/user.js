@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
-const jwt      = require('jsonwebtoken');
-const bcrypt   = require('bcrypt');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
 
 const userSchema = new mongoose.Schema(
   {
@@ -31,6 +31,10 @@ const userSchema = new mongoose.Schema(
       type: Number,
       min: [18, 'Must be at least 18'],
       max: [99, 'Age seems too high'],
+    },
+    photoUrl: {
+      type: String,
+      default: null,
     },
   },
   { timestamps: true }

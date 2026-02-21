@@ -27,6 +27,11 @@ export class ProfileComponent implements OnInit {
   connectionCount = 0;
   requestCount    = 0;
 
+  // ── Photo ──────────────────────────────────────────────────────
+  photoUploading = false;
+  photoError     = '';
+  photoSuccess   = false;
+
   constructor(private api: ApiService, private router: Router) {}
 
   ngOnInit(): void {
@@ -36,10 +41,14 @@ export class ProfileComponent implements OnInit {
       requests:    this.api.getRequests(),
     }).subscribe({
       next: ({ profile, connections, requests }) => {
-        this.user             = profile;
-        this.connectionCount  = connections.connections.length;
-        this.requestCount     = requests.requests.length;
-        this.edit = { firstName: profile.firstName, lastName: profile.lastName, age: profile.age };
+        this.user            = profile;
+        this.connectionCount = connections.connections.length;
+        this.requestCount    = requests.requests.length;
+        this.edit = {
+          firstName: profile.firstName,
+          lastName:  profile.lastName,
+          age:       profile.age,
+        };
         this.loading = false;
       },
       error: () => {
@@ -48,8 +57,9 @@ export class ProfileComponent implements OnInit {
     });
   }
 
+  // ── Edit Profile ───────────────────────────────────────────────
   saveProfile(): void {
-    this.editError = '';
+    this.editError   = '';
     this.editSuccess = false;
     this.editLoading = true;
 
@@ -68,13 +78,18 @@ export class ProfileComponent implements OnInit {
   }
 
   cancelEdit(): void {
-    this.edit = { firstName: this.user.firstName, lastName: this.user.lastName, age: this.user.age };
-    this.editError = '';
+    this.edit = {
+      firstName: this.user.firstName,
+      lastName:  this.user.lastName,
+      age:       this.user.age,
+    };
+    this.editError   = '';
     this.editSuccess = false;
   }
 
+  // ── Change Password ────────────────────────────────────────────
   changePassword(): void {
-    this.pwError = '';
+    this.pwError   = '';
     this.pwSuccess = '';
 
     if (!this.pw.old || !this.pw.new || !this.pw.confirm) {
@@ -88,7 +103,11 @@ export class ProfileComponent implements OnInit {
 
     this.pwLoading = true;
 
-    this.api.updatePassword({ oldPassword: this.pw.old, newPassword: this.pw.new, confirmPassword: this.pw.confirm }).subscribe({
+    this.api.updatePassword({
+      oldPassword:     this.pw.old,
+      newPassword:     this.pw.new,
+      confirmPassword: this.pw.confirm,
+    }).subscribe({
       next: () => {
         this.pwLoading = false;
         this.pwSuccess = 'Password updated successfully!';
@@ -97,15 +116,60 @@ export class ProfileComponent implements OnInit {
       },
       error: (err) => {
         this.pwLoading = false;
-        this.pwError = err.error?.error || 'Failed to update password.';
+        this.pwError   = err.error?.error || 'Failed to update password.';
       }
     });
   }
 
+  // ── Profile Photo ──────────────────────────────────────────────
+  onPhotoSelected(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+
+    if (file.size > 3 * 1024 * 1024) {
+      this.photoError = 'File too large. Max size is 3 MB.';
+      return;
+    }
+
+    this.photoError     = '';
+    this.photoSuccess   = false;
+    this.photoUploading = true;
+
+    this.api.uploadPhoto(file).subscribe({
+      next: ({ photoUrl }) => {
+        this.user.photoUrl  = photoUrl;
+        this.photoUploading = false;
+        this.photoSuccess   = true;
+        setTimeout(() => (this.photoSuccess = false), 3000);
+      },
+      error: (err) => {
+        this.photoUploading = false;
+        this.photoError     = err.error?.error || 'Upload failed. Please try again.';
+      }
+    });
+  }
+
+  removePhoto(): void {
+    this.photoError     = '';
+    this.photoUploading = true;
+
+    this.api.removePhoto().subscribe({
+      next: () => {
+        this.user.photoUrl  = undefined;
+        this.photoUploading = false;
+      },
+      error: (err) => {
+        this.photoUploading = false;
+        this.photoError     = err.error?.error || 'Failed to remove photo.';
+      }
+    });
+  }
+
+  // ── Logout ─────────────────────────────────────────────────────
   logout(): void {
     this.api.logout().subscribe({
-      next: () => this.router.navigateByUrl('/login'),
-      error: () => this.router.navigateByUrl('/login')
+      next:  () => this.router.navigateByUrl('/login'),
+      error: () => this.router.navigateByUrl('/login'),
     });
   }
 }
