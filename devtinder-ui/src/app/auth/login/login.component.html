@@ -1,0 +1,39 @@
+<div class="auth-page">
+  <div class="auth-wrap anim-up">
+
+    <div class="auth-brand">
+      <div class="auth-brand__mark">⚡</div>
+      <span class="auth-brand__name">Dev<span class="text-red">Tinder</span></span>
+    </div>
+
+    <div class="card auth-card">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-sub text-muted">Sign in to your developer account</p>
+
+      <div class="alert alert-error" *ngIf="error">
+        <span>⚠</span> {{ error }}
+      </div>
+
+      <div class="auth-form">
+        <div class="field">
+          <label class="label">Email</label>
+          <input class="input" type="email" [(ngModel)]="email" name="email" placeholder="you@example.com" (keyup.enter)="login()"/>
+        </div>
+        <div class="field">
+          <label class="label">Password</label>
+          <input class="input" type="password" [(ngModel)]="password" name="password" placeholder="••••••••" (keyup.enter)="login()"/>
+        </div>
+
+        <button class="btn btn-primary btn-block auth-btn" (click)="login()" [disabled]="loading">
+          <span *ngIf="!loading">Sign In →</span>
+          <span class="spinner" *ngIf="loading"></span>
+        </button>
+      </div>
+
+      <p class="auth-footer text-muted">
+        New to DevTinder? <a routerLink="/signUp">Create account</a>
+      </p>
+    </div>
+
+  </div>
+</div>

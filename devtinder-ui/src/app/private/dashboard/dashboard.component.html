@@ -1,0 +1,72 @@
+<app-header></app-header>
+
+<div class="page">
+  <div class="page__inner">
+
+    <div class="page__header anim-up">
+      <h1 class="page__title">Discover Developers</h1>
+      <p class="page__sub text-muted">{{ users.length }} in your feed · Swipe or tap to connect</p>
+    </div>
+
+    <!-- Loading -->
+    <div class="state-box" *ngIf="loading">
+      <div class="big-spinner"></div>
+      <p class="text-muted">Loading feed…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="alert alert-error" *ngIf="fetchError && !loading">
+      ⚠ {{ fetchError }}
+    </div>
+
+    <!-- Card Stack -->
+    <div class="stack" *ngIf="!loading && users.length > 0">
+      <div
+        class="scard"
+        *ngFor="let u of users; let i = index"
+        [style.z-index]="i + 1"
+        [style.transform]="i < users.length - 1 ? 'translateY(' + (users.length - 1 - i) * 7 + 'px) scale(' + (1 - (users.length - 1 - i) * 0.025) + ')' : ''"
+        [style.opacity]="i < users.length - 1 ? 0.6 + (i / users.length) * 0.4 : 1"
+        (mousedown)="onStart($event, i)"
+        (mousemove)="onMove($event, i)"
+        (mouseup)="onEnd($event, i)"
+        (touchstart)="onStart($event, i)"
+        (touchmove)="onMove($event, i)"
+        (touchend)="onEnd($event, i)"
+        #swipeCard
+      >
+        <!-- Badges -->
+        <div class="swipe-badge swipe-badge--yes" *ngIf="i === users.length - 1 && showLike">❤ INTERESTED</div>
+        <div class="swipe-badge swipe-badge--no"  *ngIf="i === users.length - 1 && showPass">✕ PASS</div>
+
+        <!-- Avatar + Name -->
+        <div class="scard__top">
+          <div class="scard__avatar" [style.background]="getGradient(i)">
+            {{ u.firstName.charAt(0) }}{{ u.lastName.charAt(0) }}
+          </div>
+          <div>
+            <h3 class="scard__name">{{ u.firstName }} {{ u.lastName }}</h3>
+            <p class="scard__age text-muted text-mono" *ngIf="u.age">Age {{ u.age }}</p>
+          </div>
+        </div>
+
+        <p class="scard__email text-muted text-mono">{{ u.email }}</p>
+
+        <!-- Actions -->
+        <div class="scard__actions">
+          <button class="swipe-btn swipe-btn--pass" (click)="passCard()" title="Pass">✕</button>
+          <button class="swipe-btn swipe-btn--like" (click)="likeCard()" title="Interested">♥</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Empty -->
+    <div class="state-box anim-up" *ngIf="!loading && users.length === 0 && !fetchError">
+      <div class="state-box__icon">🎉</div>
+      <h3 class="state-box__title">All caught up!</h3>
+      <p class="text-muted">No more developers in your feed right now.</p>
+    </div>
+
+  </div>
+</div>

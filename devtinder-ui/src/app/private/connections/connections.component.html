@@ -1,0 +1,42 @@
+<app-header></app-header>
+
+<div class="page">
+  <div class="page__inner">
+
+    <div class="page__header anim-up">
+      <h1 class="page__title">My Network</h1>
+      <p class="page__sub text-muted">{{ connections.length }} developer{{ connections.length !== 1 ? 's' : '' }} you're connected with</p>
+    </div>
+
+    <!-- Loading -->
+    <div class="state-box" *ngIf="loading">
+      <div class="big-spinner"></div>
+    </div>
+
+    <!-- Grid -->
+    <div class="conn-grid" *ngIf="!loading && connections.length > 0">
+      <div class="conn-card card anim-up" *ngFor="let u of connections; let i = index" [style.animation-delay]="i * 0.05 + 's'">
+        <div class="conn-avatar" [style.background]="getGradient(i)">
+          {{ u.firstName.charAt(0) }}{{ u.lastName.charAt(0) }}
+        </div>
+        <div class="conn-info">
+          <p class="conn-name">{{ u.firstName }} {{ u.lastName }}</p>
+          <p class="conn-email text-muted text-mono">{{ u.email }}</p>
+          <p class="conn-age text-faint text-mono" *ngIf="u.age">Age {{ u.age }}</p>
+        </div>
+        <div class="conn-badge text-green">
+          <span>●</span> Connected
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty -->
+    <div class="state-box anim-up" *ngIf="!loading && connections.length === 0">
+      <div class="state-box__icon">🤝</div>
+      <h3 class="state-box__title">No connections yet</h3>
+      <p class="text-muted">Start swiping in the feed to build your developer network.</p>
+      <a class="btn btn-primary" routerLink="/dashboard" style="margin-top:8px">Go to Feed →</a>
+    </div>
+
+  </div>
+</div>

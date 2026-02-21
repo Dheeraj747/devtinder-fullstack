@@ -1,0 +1,64 @@
+<div class="auth-page">
+  <div class="auth-wrap anim-up">
+
+    <div class="auth-brand">
+      <div class="auth-brand__mark">⚡</div>
+      <span class="auth-brand__name">Dev<span class="text-red">Tinder</span></span>
+    </div>
+
+    <div class="card auth-card">
+      <h2 class="auth-title">Join DevTinder</h2>
+      <p class="auth-sub text-muted">Create your developer profile</p>
+
+      <div class="alert alert-error"   *ngIf="error">   <span>⚠</span> {{ error   }} </div>
+      <div class="alert alert-success" *ngIf="success"> <span>✓</span> {{ success }} </div>
+
+      <div class="auth-form">
+        <div class="field-row">
+          <div class="field">
+            <label class="label">First Name</label>
+            <input class="input" type="text" [(ngModel)]="form.firstName" name="firstName" placeholder="Dheeraj"/>
+          </div>
+          <div class="field">
+            <label class="label">Last Name</label>
+            <input class="input" type="text" [(ngModel)]="form.lastName" name="lastName" placeholder="Sharma"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Age</label>
+          <input class="input" type="number" [(ngModel)]="form.age" name="age" placeholder="24" min="18"/>
+        </div>
+
+        <div class="field">
+          <label class="label">Email</label>
+          <input class="input" type="email" [(ngModel)]="form.email" name="email" placeholder="you@example.com"/>
+        </div>
+
+        <div class="field">
+          <label class="label">Password</label>
+          <input class="input" type="password" [(ngModel)]="form.password" name="password" placeholder="Min 8 chars, uppercase, symbol"/>
+          <span class="hint text-faint text-mono">e.g. DevPass&#64;123</span>
+        </div>
+
+        <div class="field">
+          <label class="label">Confirm Password</label>
+          <input class="input" type="password" [(ngModel)]="confirmPassword" name="confirm" placeholder="Re-enter password" (keyup.enter)="signUp()"/>
+        </div>
+
+        <div class="field-row btn-row">
+          <button class="btn btn-primary auth-btn" (click)="signUp()" [disabled]="loading">
+            <span *ngIf="!loading">Create Account →</span>
+            <span class="spinner" *ngIf="loading"></span>
+          </button>
+          <button class="btn btn-ghost" (click)="reset()" [disabled]="loading">Reset</button>
+        </div>
+      </div>
+
+      <p class="auth-footer text-muted">
+        Already a member? <a routerLink="/login">Sign in</a>
+      </p>
+    </div>
+
+  </div>
+</div>

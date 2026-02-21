@@ -1,0 +1,48 @@
+<app-header></app-header>
+
+<div class="page">
+  <div class="page__inner">
+
+    <div class="page__header anim-up">
+      <h1 class="page__title">Pending Requests</h1>
+      <p class="page__sub text-muted">Developers who want to connect with you</p>
+    </div>
+
+    <!-- Loading -->
+    <div class="state-box" *ngIf="loading">
+      <div class="big-spinner"></div>
+    </div>
+
+    <!-- List -->
+    <div class="req-list" *ngIf="!loading">
+
+      <div class="req-item anim-up card" *ngFor="let r of requests; let i = index" [style.animation-delay]="i * 0.06 + 's'">
+        <div class="req-avatar" [style.background]="getGradient(i)">
+          {{ r.fromUser.firstName.charAt(0) }}{{ r.fromUser.lastName.charAt(0) }}
+        </div>
+        <div class="req-info">
+          <p class="req-name">{{ r.fromUser.firstName }} {{ r.fromUser.lastName }}</p>
+          <p class="req-email text-muted text-mono">{{ r.fromUser.email }}</p>
+        </div>
+        <div class="req-actions">
+          <button class="btn btn-ghost btn-sm" (click)="review('rejected', r._id, i)" [disabled]="r._loading">
+            <span *ngIf="!r._loading">✕ Reject</span>
+            <span class="spinner" *ngIf="r._loading"></span>
+          </button>
+          <button class="btn btn-green btn-sm" (click)="review('accepted', r._id, i)" [disabled]="r._loading">
+            <span *ngIf="!r._loading">✓ Accept</span>
+            <span class="spinner spinner--dark" *ngIf="r._loading"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty -->
+      <div class="state-box anim-up" *ngIf="requests.length === 0 && !loading">
+        <div class="state-box__icon">📬</div>
+        <h3 class="state-box__title">No pending requests</h3>
+        <p class="text-muted">When developers show interest in you, they'll appear here.</p>
+      </div>
+
+    </div>
+  </div>
+</div>

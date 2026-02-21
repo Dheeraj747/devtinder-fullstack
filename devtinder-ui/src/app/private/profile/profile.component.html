@@ -1,0 +1,120 @@
+<app-header></app-header>
+
+<div class="page">
+  <div class="page__inner">
+
+    <!-- Loading -->
+    <div class="state-box" *ngIf="loading">
+      <div class="big-spinner"></div>
+    </div>
+
+    <ng-container *ngIf="!loading">
+
+      <!-- ── PROFILE CARD ── -->
+      <div class="card profile-hero anim-up">
+        <div class="profile-banner">
+          <span class="profile-banner__code">&lt;/&gt;</span>
+        </div>
+        <div class="profile-body">
+          <div class="profile-avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</div>
+          <div class="profile-identity">
+            <h2 class="profile-name">{{ user.firstName }} {{ user.lastName }}</h2>
+            <p class="profile-email text-muted text-mono">{{ user.email }}</p>
+          </div>
+          <div class="profile-stats">
+            <div class="stat">
+              <span class="stat__num text-red">{{ user.age || '—' }}</span>
+              <span class="stat__label">Age</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num text-green">{{ connectionCount }}</span>
+              <span class="stat__label">Connections</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" style="color:var(--yellow)">{{ requestCount }}</span>
+              <span class="stat__label">Requests</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EDIT PROFILE ── -->
+      <div class="card section-card anim-up" style="animation-delay:.1s">
+        <div class="section-head">
+          <span class="section-dot"></span>
+          <h3 class="section-title">Edit Profile</h3>
+        </div>
+
+        <div class="alert alert-error"   *ngIf="editError">   <span>⚠</span> {{ editError }}   </div>
+        <div class="alert alert-success" *ngIf="editSuccess"> <span>✓</span> Profile saved.     </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">First Name</label>
+            <input class="input" type="text" [(ngModel)]="edit.firstName" name="fn" placeholder="First name"/>
+          </div>
+          <div class="field">
+            <label class="label">Last Name</label>
+            <input class="input" type="text" [(ngModel)]="edit.lastName" name="ln" placeholder="Last name"/>
+          </div>
+          <div class="field field--full">
+            <label class="label">Age</label>
+            <input class="input" type="number" [(ngModel)]="edit.age" name="age" placeholder="Your age" min="18"/>
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button class="btn btn-primary" (click)="saveProfile()" [disabled]="editLoading">
+            <span *ngIf="!editLoading">Save Changes</span>
+            <span class="spinner" *ngIf="editLoading"></span>
+          </button>
+          <button class="btn btn-ghost" (click)="cancelEdit()" [disabled]="editLoading">Discard</button>
+        </div>
+      </div>
+
+      <!-- ── CHANGE PASSWORD ── -->
+      <div class="card section-card anim-up" style="animation-delay:.18s">
+        <div class="section-head">
+          <span class="section-dot"></span>
+          <h3 class="section-title">Change Password</h3>
+        </div>
+
+        <div class="alert alert-error"   *ngIf="pwError">   <span>⚠</span> {{ pwError }}   </div>
+        <div class="alert alert-success" *ngIf="pwSuccess"> <span>✓</span> {{ pwSuccess }}  </div>
+
+        <div class="form-grid">
+          <div class="field field--full">
+            <label class="label">Current Password</label>
+            <input class="input" type="password" [(ngModel)]="pw.old" name="oldPw" placeholder="••••••••"/>
+          </div>
+          <div class="field">
+            <label class="label">New Password</label>
+            <input class="input" type="password" [(ngModel)]="pw.new" name="newPw" placeholder="Strong password"/>
+          </div>
+          <div class="field">
+            <label class="label">Confirm New</label>
+            <input class="input" type="password" [(ngModel)]="pw.confirm" name="confirmPw" placeholder="Re-enter"/>
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button class="btn btn-primary" (click)="changePassword()" [disabled]="pwLoading">
+            <span *ngIf="!pwLoading">Update Password</span>
+            <span class="spinner" *ngIf="pwLoading"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── SIGN OUT ── -->
+      <div class="card section-card section-card--danger anim-up" style="animation-delay:.25s">
+        <div class="section-head">
+          <span class="section-dot"></span>
+          <h3 class="section-title text-red">Session</h3>
+        </div>
+        <p class="text-muted" style="font-size:13px;margin-bottom:16px">Sign out of your DevTinder account on this device.</p>
+        <button class="btn btn-danger" (click)="logout()">Sign Out</button>
+      </div>
+
+    </ng-container>
+  </div>
+</div>
