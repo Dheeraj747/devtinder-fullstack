@@ -4,19 +4,19 @@ import { io, Socket } from 'socket.io-client';
 import { environment } from 'src/environments/environment';
 
 export interface ChatMessage {
-  _id:        string;
-  senderId:   string;
+  _id: string;
+  senderId: string;
   receiverId: string;
-  text:       string;
-  createdAt:  string;
+  text: string;
+  createdAt: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class SocketService implements OnDestroy {
 
-  private socket!:         Socket;
+  private socket!: Socket;
   private messageSubject = new Subject<ChatMessage>();
-  private connected      = false;
+  private connected = false;
 
   // Connect with JWT token from login response
   connect(token: string): void {
@@ -30,12 +30,12 @@ export class SocketService implements OnDestroy {
     const serverUrl = environment.apiUrl.replace('/api', '');
 
     this.socket = io(serverUrl, {
-      auth:         { token },
+      auth: { token },
       withCredentials: true,
-      transports:   ['websocket', 'polling'], // fallback to polling if websocket fails
+      transports: ['websocket', 'polling'], // fallback to polling if websocket fails
       reconnection: true,
       reconnectionAttempts: 5,
-      reconnectionDelay:    1000,
+      reconnectionDelay: 1000,
     });
 
     this.socket.on('connect', () => {
