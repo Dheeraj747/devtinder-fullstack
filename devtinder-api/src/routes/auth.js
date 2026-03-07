@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt  = require('bcrypt');
 const router  = express.Router();
 const User    = require('../models/user');
+const jwt = require('jsonwebtoken');
 const verifyToken = require('../middleware/auth');
 const { validateSignup, validateLogin, validatePassword } = require('../utils/validate');
 
@@ -118,6 +119,15 @@ router.patch('/updatePassword', verifyToken, async (req, res) => {
   } catch (err) {
     return res.status(400).json({ error: err.message });
   }
+});
+
+router.get('/auth/token', verifyToken, (req, res) => {
+  const token = jwt.sign(
+    { id: req.user._id },
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JWT_EXPIRY || '7d' }
+  );
+  return res.json({ token });
 });
 
 module.exports = router;

@@ -62,22 +62,12 @@ CLIENT_URL=http://localhost:4200
 
 ## ☁️ Deploy for Free (Render + Netlify)
 
-## ✅ Deployment status
-
-This codebase is now **deployment-ready** for free hosting providers (Render + Netlify), but it is **not automatically deployed** from this local environment.
-
-To make it live, connect your GitHub repo in Render and Netlify and complete the environment variable setup.
-
----
-
 You can deploy the backend on **Render (free)** and frontend on **Netlify (free)**.
 
 ### 1) Deploy API on Render
 
-> This repository includes `render.yaml` so Render can auto-detect service settings.
-
 1. Push this repo to GitHub.
-2. In Render: **New + → Blueprint** (recommended) and select your repo.
+2. In Render: **New + → Web Service** and select your repo.
 3. Configure:
    - **Root Directory:** `devtinder-api`
    - **Build Command:** `npm install`
@@ -94,10 +84,8 @@ You can deploy the backend on **Render (free)** and frontend on **Netlify (free)
 
 ### 2) Deploy UI on Netlify
 
-> This repository includes `netlify.toml` with build settings.
-
 1. In Netlify: **Add new site → Import from Git**.
-2. Configure (or use values from `netlify.toml`):
+2. Configure:
    - **Base directory:** `devtinder-ui`
    - **Build command:** `npm run build`
    - **Publish directory:** `devtinder-ui/dist/devtinder-ui/browser`

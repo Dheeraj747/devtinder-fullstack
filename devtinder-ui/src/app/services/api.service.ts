@@ -4,27 +4,27 @@ import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 export interface User {
-  _id?:      string;
+  _id?: string;
   firstName: string;
-  lastName:  string;
-  email:     string;
-  age?:      number;
+  lastName: string;
+  email: string;
+  age?: number;
   photoUrl?: string;
 }
 
 export interface Message {
-  _id:        string;
-  senderId:   string;
+  _id: string;
+  senderId: string;
   receiverId: string;
-  text:       string;
-  createdAt:  string;
+  text: string;
+  createdAt: string;
 }
 
 export interface ConnectionRequest {
-  _id:       string;
-  fromUser:  User;
-  toUser:    User;
-  status:    string;
+  _id: string;
+  fromUser: User;
+  toUser: User;
+  status: string;
   createdAt: string;
 }
 
@@ -36,7 +36,7 @@ export class ApiService {
   // shorthand so we never forget withCredentials
   private readonly opts = { withCredentials: true };
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // ── Auth ──────────────────────────────────────────────────────────
 
@@ -53,11 +53,15 @@ export class ApiService {
   }
 
   updatePassword(data: {
-    oldPassword:     string;
-    newPassword:     string;
+    oldPassword: string;
+    newPassword: string;
     confirmPassword: string;
   }): Observable<any> {
     return this.http.patch(`${this.base}/updatePassword`, data, this.opts);
+  }
+
+  getSocketToken(): Observable<{ token: string }> {
+    return this.http.get<{ token: string }>(`${this.base}/auth/token`, this.opts);
   }
 
   // ── Profile ───────────────────────────────────────────────────────
@@ -68,8 +72,8 @@ export class ApiService {
 
   editProfile(data: {
     firstName?: string;
-    lastName?:  string;
-    age?:       number;
+    lastName?: string;
+    age?: number;
   }): Observable<any> {
     return this.http.patch(`${this.base}/profile/edit`, data, this.opts);
   }

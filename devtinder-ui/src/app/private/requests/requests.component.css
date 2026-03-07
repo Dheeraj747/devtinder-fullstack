@@ -13,11 +13,22 @@
   gap: 24px;
 }
 
-.page__header { }
-.page__title { font-size: 28px; margin-bottom: 4px; }
-.page__sub   { font-size: 13px; }
+.page__header {}
 
-.req-list { display: flex; flex-direction: column; gap: 12px; }
+.page__title {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.page__sub {
+  font-size: 13px;
+}
+
+.req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
 .req-item {
   padding: 18px 20px;
@@ -28,27 +39,48 @@
 }
 
 .req-item:hover {
-  border-color: rgba(233,69,96,0.25);
+  border-color: rgba(233, 69, 96, 0.25);
   transform: translateX(3px);
 }
 
 .req-avatar {
-  width: 50px; height: 50px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 600;
   color: #fff;
   flex-shrink: 0;
-  border: 2px solid rgba(255,255,255,0.1);
+  border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
-.req-info { flex: 1; min-width: 0; }
-.req-name  { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
-.req-email { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-info {
+  flex: 1;
+  min-width: 0;
+}
 
-.req-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.req-name {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.req-email {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.req-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
 
 .state-box {
   display: flex;
@@ -59,11 +91,17 @@
   gap: 12px;
 }
 
-.state-box__icon  { font-size: 48px; }
-.state-box__title { font-size: 18px; }
+.state-box__icon {
+  font-size: 48px;
+}
+
+.state-box__title {
+  font-size: 18px;
+}
 
 .big-spinner {
-  width: 40px; height: 40px;
+  width: 40px;
+  height: 40px;
   border: 3px solid var(--border);
   border-top-color: var(--red);
   border-radius: 50%;
@@ -71,10 +109,12 @@
 }
 
 .spinner--dark {
-  border-color: rgba(0,0,0,0.2);
+  border-color: rgba(0, 0, 0, 0.2);
   border-top-color: #000;
 }
 
 @media (max-width: 480px) {
-  .req-actions { flex-direction: column; }
+  .req-actions {
+    flex-direction: column;
+  }
 }

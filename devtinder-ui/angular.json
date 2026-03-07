@@ -59,6 +59,7 @@
                 "styles": true,
                 "fonts": false
               }
+              ]
             },
             "development": {
               "optimization": false,
