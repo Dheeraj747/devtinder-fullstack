@@ -22,12 +22,24 @@ const app    = express();
 const server = http.createServer(app);                 // Wrap for Socket.io
 const PORT   = process.env.PORT || 3000;
 
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:4200')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow tools like curl/Postman without origin header
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
+  },
+  credentials: true,
+};
+
 // ── Socket.io setup ──────────────────────────────────────────────
 const io = new Server(server, {
-  cors: {
-    origin:      process.env.CLIENT_URL || 'http://localhost:4200',
-    credentials: true,
-  },
+  cors: corsOptions,
 });
 
 // Socket.io JWT auth middleware
@@ -107,11 +119,11 @@ io.on('connection', (socket) => {
 
 // ── Express Middleware ───────────────────────────────────────────
 app.use(cors({
-  origin:      process.env.CLIENT_URL || 'http://localhost:4200',
-  credentials: true,
+  ...corsOptions,
 }));
 app.use(express.json());
 app.use(cookieParser());
+app.set('trust proxy', 1);
 
 // Serve uploaded photos as static files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));

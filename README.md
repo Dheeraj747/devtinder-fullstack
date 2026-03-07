@@ -59,6 +59,71 @@ CLIENT_URL=http://localhost:4200
 
 ---
 
+
+## ☁️ Deploy for Free (Render + Netlify)
+
+## ✅ Deployment status
+
+This codebase is now **deployment-ready** for free hosting providers (Render + Netlify), but it is **not automatically deployed** from this local environment.
+
+To make it live, connect your GitHub repo in Render and Netlify and complete the environment variable setup.
+
+---
+
+You can deploy the backend on **Render (free)** and frontend on **Netlify (free)**.
+
+### 1) Deploy API on Render
+
+> This repository includes `render.yaml` so Render can auto-detect service settings.
+
+1. Push this repo to GitHub.
+2. In Render: **New + → Blueprint** (recommended) and select your repo.
+3. Configure:
+   - **Root Directory:** `devtinder-api`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+4. Add environment variables:
+   - `NODE_ENV=production`
+   - `PORT=10000` (or leave Render default)
+   - `MONGO_URI=<your mongo connection string>`
+   - `JWT_SECRET=<long random secret>`
+   - `JWT_EXPIRY=7d`
+   - `CLIENT_URL=https://<your-netlify-site>.netlify.app`
+
+> You can allow multiple frontend URLs by comma-separating values in `CLIENT_URL`.
+
+### 2) Deploy UI on Netlify
+
+> This repository includes `netlify.toml` with build settings.
+
+1. In Netlify: **Add new site → Import from Git**.
+2. Configure (or use values from `netlify.toml`):
+   - **Base directory:** `devtinder-ui`
+   - **Build command:** `npm run build`
+   - **Publish directory:** `devtinder-ui/dist/devtinder-ui/browser`
+3. In `devtinder-ui/src/environments/environment.prod.ts`, set:
+
+```ts
+apiUrl: 'https://<your-render-service>.onrender.com'
+```
+
+4. Redeploy Netlify after updating the API URL.
+
+### 3) Update CORS for final domain
+
+After Netlify gives your final URL, ensure API env var is:
+
+```env
+CLIENT_URL=https://<your-netlify-site>.netlify.app
+```
+
+Then redeploy Render.
+
+### 4) Important note about free tiers
+
+- Render free tier sleeps after inactivity, so first API call may take ~30–60 seconds.
+- MongoDB Atlas free tier works fine for this app.
+
 ## 📡 API Endpoints
 
 | Method | Endpoint | Auth | Description |
