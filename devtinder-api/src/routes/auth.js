@@ -47,11 +47,13 @@ router.post('/login', async (req, res) => {
     const token = user.getJWT();
 
     // Set HttpOnly cookie for API requests
+    const isProduction = process.env.NODE_ENV === 'production';
+
     res.cookie('token', token, {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: isProduction ? 'none' : 'lax',
+      secure:   isProduction,
       maxAge:   7 * 24 * 60 * 60 * 1000,
-      // NO secure:true on localhost — only add for production HTTPS
     });
 
     // ALSO return token in response body so Angular can pass it to Socket.io
@@ -74,8 +76,12 @@ router.post('/login', async (req, res) => {
 
 // ── LOGOUT ────────────────────────────────────────────────────────
 router.post('/logout', (req, res) => {
+  const isProduction = process.env.NODE_ENV === 'production';
+
   res.cookie('token', '', {
     httpOnly: true,
+    sameSite: isProduction ? 'none' : 'lax',
+    secure:   isProduction,
     expires:  new Date(0),
   });
   return res.status(200).json({ message: 'Logged out successfully.' });
